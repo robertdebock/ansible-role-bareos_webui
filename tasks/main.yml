@@ -19,9 +19,10 @@
   when:
     - ansible_facts['os_family'] == 'Debian'
 
-- name: Install bareos-webui
+# Since Bareos 26 `bareos-webui` is the new (Vue) interface; the PHP interface this role configures is `bareos-webui-php`.
+- name: Install bareos-webui-php
   ansible.builtin.package:
-    name: bareos-webui
+    name: bareos-webui-php
   notify:
     - Restart httpd
 
